@@ -1,0 +1,41 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Pricing Plans - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>Pricing Plans</h1>
+
+<a href="{% url 'dashboard:pricing_create' %}" class="btn">+ Create Plan</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Popular</th>
+            <th>Order</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for plan in plans %}
+        <tr>
+            <td>{{ plan.name }}</td>
+            <td>{{ plan.get_plan_type_display }}</td>
+            <td>{{ plan.price }} {{ plan.currency }}</td>
+            <td>{% if plan.is_popular %}✓{% endif %}</td>
+            <td>{{ plan.order }}</td>
+            <td>
+                <a href="{% url 'dashboard:pricing_edit' plan.id %}" class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">Edit</a>
+                <a href="{% url 'dashboard:pricing_delete' plan.id %}" class="btn btn-danger" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No pricing plans yet</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

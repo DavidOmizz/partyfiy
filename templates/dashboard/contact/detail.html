@@ -1,0 +1,45 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Contact Message - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>Contact Message</h1>
+
+<div style="background: white; padding: 1.5rem; border-radius: 4px;">
+    <h2 style="margin-bottom: 1rem; color: #2c3e50;">{{ message.subject }}</h2>
+    
+    <div style="margin-bottom: 1.5rem;">
+        <p><strong>From:</strong> {{ message.name }} ({{ message.email }})</p>
+        <p><strong>Phone:</strong> {{ message.phone|default:"Not provided" }}</p>
+        <p><strong>Received:</strong> {{ message.created_at|date:"Y-m-d H:i" }}</p>
+        <p><strong>Status:</strong> {{ message.get_status_display }}</p>
+    </div>
+    
+    <div style="background: #f9f9f9; padding: 1rem; border-left: 4px solid #3498db; margin-bottom: 1.5rem;">
+        {{ message.message|linebreaks }}
+    </div>
+    
+    <form method="post" action="{% url 'dashboard:contact_message_update_status' message.id %}">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+                {% for value, label in message.STATUS_CHOICES %}
+                <option value="{{ value }}" {% if message.status == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="response_notes">Response Notes</label>
+            <textarea id="response_notes" name="response_notes">{{ message.response_notes }}</textarea>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">Update Status</button>
+            <a href="{% url 'dashboard:contact_messages_list' %}" class="btn">Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

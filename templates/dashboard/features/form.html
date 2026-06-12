@@ -1,0 +1,58 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}{{ action }} Feature - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>{{ action }} Feature</h1>
+
+<form method="post" style="max-width: 600px;">
+    {% csrf_token %}
+    
+    {% if feature %}
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" value="{{ feature.title }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" required>{{ feature.description }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="icon">Icon (emoji or class)</label>
+            <input type="text" id="icon" name="icon" value="{{ feature.icon }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="order">Order</label>
+            <input type="number" id="order" name="order" value="{{ feature.order }}">
+        </div>
+    {% else %}
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="icon">Icon (emoji or class)</label>
+            <input type="text" id="icon" name="icon">
+        </div>
+        
+        <div class="form-group">
+            <label for="order">Order</label>
+            <input type="number" id="order" name="order" value="0">
+        </div>
+    {% endif %}
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success">{{ action }} Feature</button>
+        <a href="{% url 'dashboard:features_list' %}" class="btn">Cancel</a>
+    </div>
+</form>
+{% endblock %}

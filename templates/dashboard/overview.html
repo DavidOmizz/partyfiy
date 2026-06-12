@@ -1,0 +1,66 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Dashboard - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>Dashboard Overview</h1>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>Total Features</h3>
+        <div class="value">{{ total_features }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Pricing Plans</h3>
+        <div class="value">{{ total_pricing }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Blog Posts</h3>
+        <div class="value">{{ total_blog }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Published Posts</h3>
+        <div class="value">{{ published_blog }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>FAQs</h3>
+        <div class="value">{{ total_faqs }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Testimonials</h3>
+        <div class="value">{{ total_testimonials }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>New Messages</h3>
+        <div class="value">{{ new_messages }}</div>
+    </div>
+</div>
+
+<h2 style="margin-top: 2rem;">Recent Contact Messages</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for message in recent_messages %}
+        <tr>
+            <td>{{ message.name }}</td>
+            <td>{{ message.email }}</td>
+            <td><a href="{% url 'dashboard:contact_message_detail' message.id %}" style="color: #3498db;">{{ message.subject }}</a></td>
+            <td>{{ message.get_status_display }}</td>
+            <td>{{ message.created_at|date:"Y-m-d" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No messages yet</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Features - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>Features</h1>
+
+<a href="{% url 'dashboard:feature_create' %}" class="btn">+ Create Feature</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Order</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for feature in features %}
+        <tr>
+            <td>{{ feature.title }}</td>
+            <td>{{ feature.order }}</td>
+            <td>{{ feature.created_at|date:"Y-m-d" }}</td>
+            <td>
+                <a href="{% url 'dashboard:feature_edit' feature.id %}" class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">Edit</a>
+                <a href="{% url 'dashboard:feature_delete' feature.id %}" class="btn btn-danger" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No features yet</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

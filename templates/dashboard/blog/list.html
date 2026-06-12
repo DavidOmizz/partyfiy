@@ -1,0 +1,41 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Blog Posts - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>Blog Posts</h1>
+
+<a href="{% url 'dashboard:blog_create' %}" class="btn">+ Create Post</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Published</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for post in posts %}
+        <tr>
+            <td>{{ post.title }}</td>
+            <td>{{ post.category }}</td>
+            <td>{% if post.is_published %}Published{% else %}Draft{% endif %}</td>
+            <td>{{ post.published_at|date:"Y-m-d"|default:"—" }}</td>
+            <td>{{ post.created_at|date:"Y-m-d" }}</td>
+            <td>
+                <a href="{% url 'dashboard:blog_edit' post.id %}" class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">Edit</a>
+                <a href="{% url 'dashboard:blog_delete' post.id %}" class="btn btn-danger" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No blog posts yet</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

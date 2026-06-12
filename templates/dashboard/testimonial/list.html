@@ -1,0 +1,41 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Testimonials - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>Testimonials</h1>
+
+<a href="{% url 'dashboard:testimonial_create' %}" class="btn">+ Create Testimonial</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Client Name</th>
+            <th>Company</th>
+            <th>Rating</th>
+            <th>Featured</th>
+            <th>Order</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for testimonial in testimonials %}
+        <tr>
+            <td>{{ testimonial.client_name }}</td>
+            <td>{{ testimonial.client_company }}</td>
+            <td>★ {{ testimonial.rating }}</td>
+            <td>{% if testimonial.is_featured %}✓{% endif %}</td>
+            <td>{{ testimonial.order }}</td>
+            <td>
+                <a href="{% url 'dashboard:testimonial_edit' testimonial.id %}" class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">Edit</a>
+                <a href="{% url 'dashboard:testimonial_delete' testimonial.id %}" class="btn btn-danger" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No testimonials yet</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

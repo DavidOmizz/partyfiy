@@ -1,0 +1,110 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}{{ action }} Testimonial - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>{{ action }} Testimonial</h1>
+
+<form method="post" style="max-width: 600px;">
+    {% csrf_token %}
+    
+    {% if testimonial %}
+        <div class="form-group">
+            <label for="client_name">Client Name</label>
+            <input type="text" id="client_name" name="client_name" value="{{ testimonial.client_name }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="client_title">Client Title</label>
+            <input type="text" id="client_title" name="client_title" value="{{ testimonial.client_title }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="client_company">Client Company</label>
+            <input type="text" id="client_company" name="client_company" value="{{ testimonial.client_company }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="client_image">Client Image URL</label>
+            <input type="url" id="client_image" name="client_image" value="{{ testimonial.client_image }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="content">Testimonial Content</label>
+            <textarea id="content" name="content" required>{{ testimonial.content }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating" required>
+                {% for value, label in ratings %}
+                <option value="{{ value }}" {% if testimonial.rating == value %}selected{% endif %}>{{ label }} Stars</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="is_featured" {% if testimonial.is_featured %}checked{% endif %}>
+                Feature this testimonial
+            </label>
+        </div>
+        
+        <div class="form-group">
+            <label for="order">Order</label>
+            <input type="number" id="order" name="order" value="{{ testimonial.order }}">
+        </div>
+    {% else %}
+        <div class="form-group">
+            <label for="client_name">Client Name</label>
+            <input type="text" id="client_name" name="client_name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="client_title">Client Title</label>
+            <input type="text" id="client_title" name="client_title">
+        </div>
+        
+        <div class="form-group">
+            <label for="client_company">Client Company</label>
+            <input type="text" id="client_company" name="client_company">
+        </div>
+        
+        <div class="form-group">
+            <label for="client_image">Client Image URL</label>
+            <input type="url" id="client_image" name="client_image">
+        </div>
+        
+        <div class="form-group">
+            <label for="content">Testimonial Content</label>
+            <textarea id="content" name="content" required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating" required>
+                {% for value, label in ratings %}
+                <option value="{{ value }}" {% if value == 5 %}selected{% endif %}>{{ label }} Stars</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="is_featured">
+                Feature this testimonial
+            </label>
+        </div>
+        
+        <div class="form-group">
+            <label for="order">Order</label>
+            <input type="number" id="order" name="order" value="0">
+        </div>
+    {% endif %}
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success">{{ action }} Testimonial</button>
+        <a href="{% url 'dashboard:testimonial_list' %}" class="btn">Cancel</a>
+    </div>
+</form>
+{% endblock %}

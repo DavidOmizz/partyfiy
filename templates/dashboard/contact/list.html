@@ -1,0 +1,47 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Contact Messages - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>Contact Messages</h1>
+
+{% if status_choices %}
+<div style="margin-bottom: 1rem;">
+    <a href="{% url 'dashboard:contact_messages_list' %}" class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem; {% if not current_status %}background: #2c3e50;{% endif %}">All</a>
+    {% for value, label in status_choices %}
+    <a href="{% url 'dashboard:contact_messages_list' %}?status={{ value }}" class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem; {% if current_status == value %}background: #2c3e50;{% endif %}">{{ label }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for message in messages %}
+        <tr>
+            <td>{{ message.name }}</td>
+            <td>{{ message.email }}</td>
+            <td><a href="{% url 'dashboard:contact_message_detail' message.id %}" style="color: #3498db;">{{ message.subject }}</a></td>
+            <td>{{ message.get_status_display }}</td>
+            <td>{{ message.created_at|date:"Y-m-d H:i" }}</td>
+            <td>
+                <a href="{% url 'dashboard:contact_message_detail' message.id %}" class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">View</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No messages</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

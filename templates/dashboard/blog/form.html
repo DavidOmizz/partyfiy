@@ -1,0 +1,92 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}{{ action }} Blog Post - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>{{ action }} Blog Post</h1>
+
+<form method="post" style="max-width: 800px;">
+    {% csrf_token %}
+    
+    {% if post %}
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" value="{{ post.title }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="excerpt">Excerpt</label>
+            <textarea id="excerpt" name="excerpt" required>{{ post.excerpt }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea id="content" name="content" required style="min-height: 300px;">{{ post.content }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="featured_image">Featured Image URL</label>
+            <input type="url" id="featured_image" name="featured_image" value="{{ post.featured_image }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="author">Author</label>
+            <input type="text" id="author" name="author" value="{{ post.author }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category" value="{{ post.category }}">
+        </div>
+        
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="is_published" {% if post.is_published %}checked{% endif %}>
+                Publish this post
+            </label>
+        </div>
+    {% else %}
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="excerpt">Excerpt</label>
+            <textarea id="excerpt" name="excerpt" required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea id="content" name="content" required style="min-height: 300px;"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="featured_image">Featured Image URL</label>
+            <input type="url" id="featured_image" name="featured_image">
+        </div>
+        
+        <div class="form-group">
+            <label for="author">Author</label>
+            <input type="text" id="author" name="author" value="Partyfiy Team">
+        </div>
+        
+        <div class="form-group">
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category">
+        </div>
+        
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="is_published">
+                Publish this post
+            </label>
+        </div>
+    {% endif %}
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success">{{ action }} Post</button>
+        <a href="{% url 'dashboard:blog_list' %}" class="btn">Cancel</a>
+    </div>
+</form>
+{% endblock %}

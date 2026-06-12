@@ -1,0 +1,72 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Site Settings - Partyfiy CMS{% endblock %}
+
+{% block content %}
+<h1>Site Settings</h1>
+
+<form method="post" style="max-width: 600px;">
+    {% csrf_token %}
+    
+    <fieldset style="border: 1px solid #ddd; padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px;">
+        <legend style="padding: 0 0.5rem;">Contact Information</legend>
+        
+        <div class="form-group">
+            <label for="contact_email">Contact Email</label>
+            <input type="email" id="contact_email" name="contact_email" value="{{ settings.contact_email }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_phone">Contact Phone</label>
+            <input type="text" id="contact_phone" name="contact_phone" value="{{ settings.contact_phone }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_address">Contact Address</label>
+            <textarea id="contact_address" name="contact_address">{{ settings.contact_address }}</textarea>
+        </div>
+    </fieldset>
+    
+    <fieldset style="border: 1px solid #ddd; padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px;">
+        <legend style="padding: 0 0.5rem;">Social Media</legend>
+        
+        <div class="form-group">
+            <label for="facebook_url">Facebook URL</label>
+            <input type="url" id="facebook_url" name="facebook_url" value="{{ settings.facebook_url }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="twitter_url">Twitter URL</label>
+            <input type="url" id="twitter_url" name="twitter_url" value="{{ settings.twitter_url }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="instagram_url">Instagram URL</label>
+            <input type="url" id="instagram_url" name="instagram_url" value="{{ settings.instagram_url }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="linkedin_url">LinkedIn URL</label>
+            <input type="url" id="linkedin_url" name="linkedin_url" value="{{ settings.linkedin_url }}">
+        </div>
+    </fieldset>
+    
+    <fieldset style="border: 1px solid #ddd; padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px;">
+        <legend style="padding: 0 0.5rem;">Site Information</legend>
+        
+        <div class="form-group">
+            <label for="site_title">Site Title</label>
+            <input type="text" id="site_title" name="site_title" value="{{ settings.site_title }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="site_description">Site Description</label>
+            <textarea id="site_description" name="site_description">{{ settings.site_description }}</textarea>
+        </div>
+    </fieldset>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success">Save Settings</button>
+    </div>
+</form>
+{% endblock %}
